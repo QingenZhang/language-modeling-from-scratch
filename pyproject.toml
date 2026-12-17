@@ -32,3 +32,5 @@ extend-select = ["I", "UP"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+# Lets test files in different folders share a basename (tests/model/, tests/systems/, ...).
+addopts = ["--import-mode=importlib"]
