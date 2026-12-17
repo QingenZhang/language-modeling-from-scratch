@@ -1,4 +1,7 @@
-"""A first baseline: predict the next byte from the previous byte alone."""
+"""A first baseline: predict the next byte from the previous byte alone.
+
+Notes: docs/notes/bigram.md · Tests: tests/baselines/test_bigram.py
+"""
 
 import argparse
 from pathlib import Path

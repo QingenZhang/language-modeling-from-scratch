@@ -3,7 +3,7 @@ import math
 import pytest
 import torch
 
-from lm_scratch.bigram import bits_per_byte, fit, transitions
+from lm_scratch.baselines.bigram import bits_per_byte, fit, transitions
 
 
 def test_utf8_transitions_are_bytes():
