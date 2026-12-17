@@ -1,9 +1,9 @@
-# Study plan · Month 2, weeks 5–8
+# Study plan · Month 2, weeks 0–3
 
 What to **understand**. Its companion, the [build plan](build-plan.md), says what to
 **implement and measure**. Both documents use the same numbered headings, so
-`study-plan.md#54-scaled-dot-product-attention` and
-`build-plan.md#54-scaled-dot-product-attention` are the two halves of one component.
+`study-plan.md#04-scaled-dot-product-attention` and
+`build-plan.md#04-scaled-dot-product-attention` are the two halves of one component.
 The [component map](../README.md#component-map) links every number to its note, code,
 tests and experiments.
 
@@ -24,7 +24,7 @@ follow the course rules on AI assistance and submissions.
 4. After the tests and any experiment pass, return to the note and fix what the code
    taught you. Link the experiment result that supports each claim.
 
-For every architectural component (5.2–6.7) answer the same **three questions**:
+For every architectural component (0.2–1.7) answer the same **three questions**:
 
 - **Problem:** what failure or cost motivated it? What did people use before?
 - **Property:** what mathematical or computational property changes? Think in terms of
@@ -32,25 +32,25 @@ For every architectural component (5.2–6.7) answer the same **three questions*
 - **Isolating experiment:** what is the smallest controlled experiment that would show
   its contribution? Name the independent variable, what you hold fixed and the metric.
 
-Training and systems topics (weeks 7–8) have their own questions instead.
+Training and systems topics (weeks 2–3) have their own questions instead.
 
 ---
 
-## Week 5 · Representation and attention
+## Week 0 · Representation and attention
 
 **Goal:** turn text into token IDs and token IDs into vectors that can attend to each
 other, and know the attention gradient well enough to predict when it breaks.
 
 **Read:** Sennrich et al., [Neural Machine Translation of Rare Words with Subword Units](https://arxiv.org/abs/1508.07909) (BPE) ·
 Press & Wolf, [Using the Output Embedding to Improve Language Models](https://arxiv.org/abs/1608.05859) (weight tying) ·
-Vaswani et al., [Attention Is All You Need](https://arxiv.org/abs/1706.03762) §3.2–3.5 only (the full read is in week 6) ·
+Vaswani et al., [Attention Is All You Need](https://arxiv.org/abs/1706.03762) §3.2–3.5 only (the full read is in week 1) ·
 the CS336 lectures on tokenization and on architectures.
 
 **Warm-up:** run the [bigram baseline](notes/bigram.md) and work its exercises. It
 introduces bits per byte, the metric that lets you compare models with different
 tokenizers.
 
-### 5.1 Byte-pair encoding
+### 0.1 Byte-pair encoding
 
 Concepts: UTF-8 bytes as the base alphabet, pre-tokenization, pair counts, merge order,
 special tokens, compression ratio (bytes per token).
@@ -66,7 +66,7 @@ special tokens, compression ratio (bytes per token).
 Then do one left-to-right merge pass of `aa`. Explain why the occurrence count differs
 from the number of replacements. This becomes the first test in the build plan.
 
-### 5.2 Embeddings and weight tying
+### 0.2 Embeddings and weight tying
 
 Concepts: embedding lookup as a one-hot matrix product, the LM head as its transpose,
 initialization scale.
@@ -78,10 +78,10 @@ initialization scale.
 - **Isolating experiment:** tied versus untied at an equal non-embedding parameter
   count. What metric, and what would you hold fixed?
 
-### 5.3 Positional encoding
+### 0.3 Positional encoding
 
 Concepts: permutation equivariance of attention, sinusoidal and learned absolute
-positions, relative position. RoPE comes in 6.3.
+positions, relative position. RoPE comes in 1.3.
 
 - **Problem:** prove that self-attention without positions is permutation-equivariant.
   What can such a model not learn?
@@ -90,7 +90,7 @@ positions, relative position. RoPE comes in 6.3.
 - **Isolating experiment:** a synthetic task that is impossible without positions,
   such as copying or reversing a sequence.
 
-### 5.4 Scaled dot-product attention
+### 0.4 Scaled dot-product attention
 
 $$\operatorname{Attention}(Q,K,V)=\operatorname{softmax}\left(\frac{QK^\top}{\sqrt{d_k}}\right)V$$
 
@@ -126,7 +126,7 @@ independent with mean 0 and variance 1.
 4. Is 1/√d_k the only fix? Compare it with other ways to keep logits bounded, such as
    QK-norm or a temperature, and say what each one changes.
 
-### 5.5 Multi-head attention
+### 0.5 Multi-head attention
 
 - **Problem:** what can *h* heads of width *d/h* represent that one head of width *d*
   cannot? Think about how many different attention patterns one layer can mix.
@@ -135,7 +135,7 @@ independent with mean 0 and variance 1.
 - **Isolating experiment:** vary *h* at a fixed *d*. What should stay fixed, and which
   metric would reveal a difference?
 
-### 5.6 Causal masking
+### 0.6 Causal masking
 
 - **Problem:** what leaks without a mask, and why would the training loss look
   excellent while generation fails?
@@ -144,13 +144,13 @@ independent with mean 0 and variance 1.
 - **Isolating experiment:** a test rather than an ablation. Change a suffix of the input
   and check that every earlier logit stays identical.
 
-**Week 5 checkpoint (answer from memory):** Why does the gradient through softmax
+**Week 0 checkpoint (answer from memory):** Why does the gradient through softmax
 vanish when logits are large? Where in a 15M model do the parameters sit? What exactly
 does the causal mask guarantee?
 
 ---
 
-## Week 6 · Modern transformer architecture
+## Week 1 · Modern transformer architecture
 
 **Goal:** know why a 2023-era decoder (LLaMA-style) differs from the 2017 transformer,
 component by component, and what each change buys.
@@ -171,7 +171,7 @@ Shazeer, [Fast Transformer Decoding: One Write-Head is All You Need](https://arx
 Write one page per paper in [`papers/`](papers/_template.md). Each paper note should end
 with the components it introduced and a link to their notes.
 
-### 6.1 Residual connections and pre-norm
+### 1.1 Residual connections and pre-norm
 
 - **Problem:** why did deep post-norm transformers need learning-rate warmup to train
   at all?
@@ -181,7 +181,7 @@ with the components it introduced and a link to their notes.
 - **Isolating experiment:** pre-norm versus post-norm at increasing depth, with and
   without warmup. Measure divergence rate and the gradient norm per layer.
 
-### 6.2 RMSNorm
+### 1.2 RMSNorm
 
 - **Problem:** what does LayerNorm compute that RMSNorm drops, and why was that thought
   to be safe?
@@ -190,7 +190,7 @@ with the components it introduced and a link to their notes.
 - **Isolating experiment:** this is [ablation E2](build-plan.md#experiments). Write your
   hypothesis in the note before you run it.
 
-### 6.3 Rotary positional embeddings
+### 1.3 Rotary positional embeddings
 
 - **Problem:** what is wrong with absolute positions added to the input, for
   extrapolation and for relative reasoning?
@@ -199,14 +199,14 @@ with the components it introduced and a link to their notes.
 - **Isolating experiment:** RoPE versus learned absolute positions, evaluated on
   sequences longer than the training length.
 
-### 6.4 SwiGLU
+### 1.4 SwiGLU
 
 - **Problem:** what does a gate add over a plain ReLU or GELU MLP?
 - **Property:** SwiGLU has three matrices instead of two. Why does LLaMA use
   d_ff ≈ (8/3)·d instead of 4·d? Show that the parameter count matches.
 - **Isolating experiment:** SwiGLU versus GELU MLP at an equal parameter count.
 
-### 6.5 Grouped-query attention
+### 1.5 Grouped-query attention
 
 - **Problem:** in autoregressive decoding, what limits throughput: FLOPs or memory
   traffic? Which tensor is the culprit?
@@ -215,7 +215,7 @@ with the components it introduced and a link to their notes.
 - **Isolating experiment:** quality (validation loss) against KV-cache bytes as the
   number of KV heads varies from *h* down to 1.
 
-### 6.6 KV caching
+### 1.6 KV caching
 
 - **Problem:** what work does naive generation repeat at every step?
 - **Property:** the per-token cost of generation with and without a cache, as a function
@@ -223,7 +223,7 @@ with the components it introduced and a link to their notes.
 - **Isolating experiment:** a correctness test (cached and uncached logits are equal) and
   a speed benchmark ([E5](build-plan.md#experiments)).
 
-### 6.7 Decoder-only transformer
+### 1.7 Decoder-only transformer
 
 Assemble the block and the model, then derive the parameter count by hand for your
 configuration before the code computes it.
@@ -233,12 +233,12 @@ configuration before the code computes it.
 - Which single change from 2017 do you expect matters most at 15M parameters? Write it
   down now; this is a candidate for your graduation argument.
 
-**Week 6 checkpoint:** For each of 6.1–6.5, can you state the problem, the property
+**Week 1 checkpoint:** For each of 1.1–1.5, can you state the problem, the property
 and the experiment in one sentence each, without notes?
 
 ---
 
-## Week 7 · Training and scaling
+## Week 2 · Training and scaling
 
 **Goal:** train a 10–30M-parameter model reliably, and be able to explain every number
 in the training configuration.
@@ -250,7 +250,7 @@ the CS336 lectures on training and on scaling laws.
 
 Each topic below has its own questions to answer in `notes/<slug>.md`.
 
-### 7.1 Training loop and data pipeline
+### 2.1 Training loop and data pipeline
 
 Cross-entropy from logits in a numerically stable way, AdamW, random contiguous-window
 batches from a token array, checkpoint and resume.
@@ -260,53 +260,53 @@ batches from a token array, checkpoint and resume.
 - What must a checkpoint contain so that a resumed run is bit-identical to an
   uninterrupted one?
 
-### 7.2 Learning-rate schedules and warmup
+### 2.2 Learning-rate schedules and warmup
 
 - Why does Adam need warmup? Think about its second-moment estimate in the first steps.
 - Linear warmup with cosine decay versus warmup-stable-decay: what does each assume about
   when the run will end?
 - Predict the ranking of convergence speed before you run [ablation E3](build-plan.md#experiments).
 
-### 7.3 Batch size and gradient accumulation
+### 2.3 Batch size and gradient accumulation
 
 - Show that accumulating *k* micro-batches equals one batch *k* times larger. What must
   you do with the loss scale? What about anything that depends on the batch, such as
   a norm layer?
 - What is the critical batch size, and what happens to tokens-to-target past it?
 
-### 7.4 Mixed precision
+### 2.4 Mixed precision
 
 - fp32, fp16 and bf16: compare their exponent and mantissa bits. Why does fp16 need loss
   scaling and bf16 usually not?
 - Which operations should stay in fp32 (reductions, softmax, norms, the optimizer
   state), and why?
 
-### 7.5 Gradient clipping and instability
+### 2.5 Gradient clipping and instability
 
 - What do loss spikes look like in the gradient norm, the update-to-weight ratio and
   attention logits? List the usual causes.
 - Clipping by global norm: what does it preserve that clipping each value does not?
 
-### 7.6 Data quality
+### 2.6 Data quality
 
 - Design two versions of the same dataset that differ only in quality (for example,
   deduplicated and not, or filtered and not). How do you keep the token budget equal?
 - How do you make sure no validation text leaks into training?
 
-### 7.7 Model size versus training tokens
+### 2.7 Model size versus training tokens
 
 - Use the approximation C ≈ 6·N·D for training compute. For your budget, what *N* and
   *D* follow from roughly 20 tokens per parameter? You will read the source for this
-  rule, Chinchilla, in week 8.
+  rule, Chinchilla, in week 3.
 - Why do the width-versus-depth comparisons in [E4](build-plan.md#experiments) need equal
   compute rather than equal parameters?
 
-**Week 7 checkpoint:** Given a loss curve with a spike at step 3,000, list what you
+**Week 2 checkpoint:** Given a loss curve with a spike at step 3,000, list what you
 would check first and why.
 
 ---
 
-## Week 8 · Systems and inference
+## Week 3 · Systems and inference
 
 **Goal:** predict time and memory before you run, then measure to check the prediction.
 
@@ -318,21 +318,21 @@ Optional: Shoeybi et al., [Megatron-LM](https://arxiv.org/abs/1909.08053) (tenso
 Kwon et al., [PagedAttention](https://arxiv.org/abs/2309.06180) (inference batching) ·
 [How to Scale Your Model](https://jax-ml.github.io/scaling-book/).
 
-### 8.1 GPU memory hierarchy and arithmetic intensity
+### 3.1 GPU memory hierarchy and arithmetic intensity
 
 - Order registers, shared memory/L1, L2 and HBM by capacity and bandwidth, using real
   numbers for one GPU you might use.
 - Compute the arithmetic intensity (FLOPs per byte) of a d×d matmul, of an elementwise
   GELU and of softmax. Using the roofline model, which are memory-bound?
 
-### 8.2 Profiling
+### 3.2 Profiling
 
 - What is the difference between wall-clock timing, CUDA events and the PyTorch
   profiler? Why do GPU timings need warm-up and synchronization?
 - In your model's training step, which operations do you expect to dominate time? Write
   the guess down, then compare it with the profile.
 
-### 8.3 Memory budget
+### 3.3 Memory budget
 
 - List every consumer of training memory: parameters, gradients, optimizer state,
   activations and temporary buffers. Give bytes per parameter for fp32 AdamW and for
@@ -340,14 +340,14 @@ Kwon et al., [PagedAttention](https://arxiv.org/abs/2309.06180) (inference batch
 - Derive activation memory per layer as a function of batch *B*, sequence *T*, width *d*
   and heads *h*. Which term grows with T²?
 
-### 8.4 Data parallelism and all-reduce
+### 3.4 Data parallelism and all-reduce
 
 - Explain ring all-reduce. How many bytes does each worker send, and why does that barely
   depend on the number of workers?
 - Why is two-process data-parallel training mathematically equivalent to single-process
   training with the combined batch?
 
-### 8.5 Tensor and pipeline parallelism
+### 3.5 Tensor and pipeline parallelism
 
 Study only; you will not implement these this month.
 
@@ -355,20 +355,20 @@ Study only; you will not implement these this month.
   communication points?
 - What is a pipeline bubble, and how do micro-batches reduce it?
 
-### 8.6 Memory-efficient attention
+### 3.6 Memory-efficient attention
 
 - Why is standard attention memory-bound? Which T×T tensors does it write to HBM?
 - Derive the online-softmax update that lets FlashAttention process *K* and *V* in tiles.
   Why does the backward pass recompute instead of storing *P*?
 
-### 8.7 Inference batching and KV-cache memory
+### 3.7 Inference batching and KV-cache memory
 
 - KV-cache bytes = 2 · layers · kv_heads · d_head · T · B · bytes per value. Compute it
   for your model and for a 7B LLaMA at T=4096.
 - Why does batching help decoding throughput much more than prefill throughput? What does
   continuous batching fix?
 
-**Week 8 checkpoint:** Before running anything, predict your model's peak training memory
+**Week 3 checkpoint:** Before running anything, predict your model's peak training memory
 and step time. How far off were you, and why?
 
 ---

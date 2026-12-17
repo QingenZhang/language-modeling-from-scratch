@@ -1,4 +1,4 @@
-# Build plan · Month 2, weeks 5–8
+# Build plan · Month 2, weeks 0–3
 
 What to **implement and measure**. Its companion, the [study plan](study-plan.md), says
 what to understand. Both use the same numbered headings, so each section here has a
@@ -22,10 +22,10 @@ partner with the same anchor in the study plan. The
 
 ### Hardware
 
-Tests and the week 5–6 work need only a CPU. A 10–30M-parameter model trained for a few
+Tests and the week 0–1 work need only a CPU. A 10–30M-parameter model trained for a few
 hundred million tokens wants a single GPU, such as a cloud notebook or a rented card.
 Apple-silicon `mps` also works for slower runs. The two-process distributed run in
-week 8 can use the `gloo` backend on CPU, so it does not need two GPUs. Record the
+week 3 can use the `gloo` backend on CPU, so it does not need two GPUs. Record the
 hardware in every experiment.
 
 ## Module map
@@ -40,9 +40,9 @@ hardware in every experiment.
 
 ---
 
-## Week 5 · Representation and attention
+## Week 0 · Representation and attention
 
-### 5.1 Byte-pair encoding
+### 0.1 Byte-pair encoding
 
 Files: `tokenizer/bpe.py` · `tests/tokenizer/test_bpe.py` · slug `bpe`
 
@@ -55,7 +55,7 @@ Files: `tokenizer/bpe.py` · `tests/tokenizer/test_bpe.py` · slug `bpe`
 - **Done when** it trains a 10k vocabulary on a 10 MB TinyStories sample and reports
   bytes per token and encode throughput (write both into `notes/bpe.md`).
 
-### 5.2 Embeddings and weight tying
+### 0.2 Embeddings and weight tying
 
 Files: `model/layers.py` · slug `embedding`
 
@@ -64,16 +64,16 @@ Files: `model/layers.py` · slug `embedding`
 - Tests: shapes; equality with a one-hot matrix product; with tying on, one shared
   tensor and gradient flowing into it from both ends.
 
-### 5.3 Positional encoding
+### 0.3 Positional encoding
 
 Files: `model/positional.py` · slug `positional`
 
-- Sinusoidal and learned absolute positional embeddings, used until RoPE lands in 6.3
+- Sinusoidal and learned absolute positional embeddings, used until RoPE lands in 1.3
   and kept for comparison afterwards.
 - Test: attention without positions is permutation-equivariant, and with positions it
   is not.
 
-### 5.4 Scaled dot-product attention
+### 0.4 Scaled dot-product attention
 
 Files: `model/attention.py` · slug `attention`
 
@@ -83,7 +83,7 @@ Files: `model/attention.py` · slug `attention`
   autograd; softmax stays finite on logits of ±1e4.
 - **Experiment E1** (below) closes the week.
 
-### 5.5 Multi-head attention
+### 0.5 Multi-head attention
 
 Files: `model/attention.py` · slug `multi-head-attention`
 
@@ -91,28 +91,28 @@ Files: `model/attention.py` · slug `multi-head-attention`
   `einops` or explicit reshapes.
 - Test: matches a per-head loop implementation.
 
-### 5.6 Causal masking
+### 0.6 Causal masking
 
 Files: `model/attention.py` · slug `causal-mask`
 
 - Test: changing tokens after position *t* leaves logits at positions ≤ *t* unchanged.
 
-### M1 Representation (end of week 5)
+### M1 Representation (end of week 0)
 
 BPE trains and round-trips; attention forward and backward match references; E1 is
 written up; `notes/attention.md` holds derivation D1.
 
 ---
 
-## Week 6 · Modern transformer architecture
+## Week 1 · Modern transformer architecture
 
-### 6.1 Residual connections and pre-norm
+### 1.1 Residual connections and pre-norm
 
 Files: `model/transformer.py` (`Block`) · slug `pre-norm`
 
 - `Block` with `norm="pre" | "post"` so that ablations can switch it from config.
 
-### 6.2 RMSNorm
+### 1.2 RMSNorm
 
 Files: `model/norm.py` · slug `rmsnorm`
 
@@ -120,7 +120,7 @@ Files: `model/norm.py` · slug `rmsnorm`
   E2 depends on that switch.
 - Tests: match the formulas on a hand example; fp32 upcast inside when input is bf16.
 
-### 6.3 Rotary positional embeddings
+### 1.3 Rotary positional embeddings
 
 Files: `model/rope.py` · slug `rope`
 
@@ -128,14 +128,14 @@ Files: `model/rope.py` · slug `rope`
 - Tests: norm preserved; ⟨R_m q, R_n k⟩ unchanged when *m* and *n* shift by the same
   offset.
 
-### 6.4 SwiGLU
+### 1.4 SwiGLU
 
 Files: `model/ffn.py` · slug `swiglu`
 
 - `SwiGLU(d_model, d_ff)` and a `GeluMLP` for comparison; `d_ff` defaults to
   8/3 · d_model rounded to a multiple of 64.
 
-### 6.5 Grouped-query attention
+### 1.5 Grouped-query attention
 
 Files: `model/attention.py` · slug `gqa`
 
@@ -143,7 +143,7 @@ Files: `model/attention.py` · slug `gqa`
   is MQA.
 - Test: GQA with `n_kv_heads = n_heads` equals MHA given the same weights.
 
-### 6.6 KV caching
+### 1.6 KV caching
 
 Files: `model/kv_cache.py`, `training/generate.py` · slug `kv-cache`
 
@@ -152,11 +152,11 @@ Files: `model/kv_cache.py`, `training/generate.py` · slug `kv-cache`
 - Test: cached and uncached generation produce identical logits at every step
   (`torch.allclose` in fp32).
 
-### 6.7 Decoder-only transformer
+### 1.7 Decoder-only transformer
 
 Files: `model/transformer.py` (`TransformerLM`, `ModelConfig`) · slug `transformer`
 
-- Every architectural choice from 6.1–6.5 is a `ModelConfig` field, so an ablation is a
+- Every architectural choice from 1.1–1.5 is a `ModelConfig` field, so an ablation is a
   one-line config change.
 - `systems/accounting.py::count_params(config)` computes the count analytically. A test
   checks that it equals `sum(p.numel() for p in model.parameters())`.
@@ -164,17 +164,17 @@ Files: `model/transformer.py` (`TransformerLM`, `ModelConfig`) · slug `transfor
   `d_model=384, n_layers=6, n_heads=6, d_ff=1024, vocab=10000, context=256`.
   Per layer that is 4d² for attention, 3·d·d_ff for SwiGLU and 2d for the norms.
 
-### M2 Architecture (end of week 6)
+### M2 Architecture (end of week 1)
 
 `TransformerLM` overfits a single batch to near-zero loss; the analytical parameter
-count matches; KV-cache generation matches uncached; every week 5–6 note answers the
+count matches; KV-cache generation matches uncached; every week 0–1 note answers the
 three questions.
 
 ---
 
-## Week 7 · Training and scaling
+## Week 2 · Training and scaling
 
-### 7.1 Training loop and data pipeline
+### 2.1 Training loop and data pipeline
 
 Files: `training/data.py`, `training/loss.py`, `training/optim.py`, `training/train.py`
 · slug `training-loop`
@@ -188,59 +188,59 @@ Files: `training/data.py`, `training/loss.py`, `training/optim.py`, `training/tr
 - Tests: loss equals `F.cross_entropy`; one AdamW step equals `torch.optim.AdamW`;
   resume-from-checkpoint gives the same next update as an uninterrupted run.
 
-### 7.2 Learning-rate schedules and warmup
+### 2.2 Learning-rate schedules and warmup
 
 Files: `training/schedule.py` · slug `lr-schedule` · used by **E3**
 
 - Constant, linear warmup with cosine decay, and warmup-stable-decay, all as pure
   functions of the step.
 
-### 7.3 Batch size and gradient accumulation
+### 2.3 Batch size and gradient accumulation
 
 Files: `training/train.py` · slug `grad-accum`
 
 - `micro_batch_size` and `grad_accum_steps` in config. Test: *k* accumulated
   micro-batches give the same gradient as one batch of *k*× size.
 
-### 7.4 Mixed precision
+### 2.4 Mixed precision
 
 Files: `training/train.py` · slug `mixed-precision`
 
 - `torch.autocast` with bf16; fp32 master weights and optimizer state. Record the
   speed and memory difference against fp32 in `notes/mixed-precision.md`.
 
-### 7.5 Gradient clipping and instability
+### 2.5 Gradient clipping and instability
 
 Files: `training/optim.py` · slug `grad-clip`
 
 - Global-norm clipping. Log the gradient norm before clipping and the fraction of steps
   that were clipped.
 
-### 7.6 Data quality
+### 2.6 Data quality
 
 Slug `data-quality`. Optional experiment E8: train on a deduplicated subset and on an
 unfiltered subset of the same token count.
 
-### 7.7 Model size versus training tokens
+### 2.7 Model size versus training tokens
 
 Slug `scaling`. `systems/accounting.py::flops_per_token(config)` (≈ 6N plus attention)
 sets equal-compute budgets for **E4**.
 
-### M3 Trained model (end of week 7)
+### M3 Trained model (end of week 2)
 
 A 10–30M model trained on TinyStories with a clean loss curve and coherent samples. E2,
 E3 and E4 are written up, each with at least two seeds per arm.
 
 ---
 
-## Week 8 · Systems and inference
+## Week 3 · Systems and inference
 
-### 8.1 GPU memory hierarchy and arithmetic intensity
+### 3.1 GPU memory hierarchy and arithmetic intensity
 
 Slug `arithmetic-intensity`. A short script that benchmarks a matmul and an elementwise
 op across sizes and plots achieved FLOP/s against arithmetic intensity on a roofline.
 
-### 8.2 Profiling
+### 3.2 Profiling
 
 Files: `systems/profile.py` · slug `profiling`
 
@@ -248,14 +248,14 @@ Files: `systems/profile.py` · slug `profiling`
   optimizer step separately with warm-up and synchronization, and exports a
   `torch.profiler` trace. Report the top operations by time.
 
-### 8.3 Memory budget
+### 3.3 Memory budget
 
 Files: `systems/accounting.py` · slug `memory-budget` · used by **E6**
 
 - `memory_budget(config, batch, dtype)` returns parameters, gradients, optimizer state
   and estimated activations in bytes, **before** anything is allocated.
 
-### 8.4 Data parallelism and all-reduce
+### 3.4 Data parallelism and all-reduce
 
 Files: `systems/ddp.py` · slug `ddp` · used by **E7**
 
@@ -264,26 +264,26 @@ Files: `systems/ddp.py` · slug `ddp` · used by **E7**
 - Test: after one step, two processes with half-batches give the same weights as one
   process with the full batch.
 
-### 8.5 Tensor and pipeline parallelism
+### 3.5 Tensor and pipeline parallelism
 
 Study only. Optional: a two-process column/row-parallel MLP that matches the
 single-process output.
 
-### 8.6 Memory-efficient attention
+### 3.6 Memory-efficient attention
 
 Files: `model/attention.py` (`tiled_attention`) · slug `flash-attention`
 
 - A pure-PyTorch tiled attention using the online softmax, matching standard attention.
   It shows the algorithm; it is not a fast kernel. A Triton kernel is a stretch goal.
 
-### 8.7 Inference batching and KV-cache memory
+### 3.7 Inference batching and KV-cache memory
 
 Files: `systems/bench_inference.py` · slug `inference` · used by **E5**
 
 - Tokens per second for cached and uncached generation across prompt lengths and
   batch sizes, and measured against predicted KV-cache bytes.
 
-### M4 Systems (end of week 8)
+### M4 Systems (end of week 3)
 
 The profiler, a predicted-versus-measured memory budget (E6), a two-process
 distributed run (E7) and cached-versus-uncached inference (E5) are all in place.
@@ -297,14 +297,14 @@ Each experiment lives in `experiments/eNN-<slug>/` and follows the
 
 | ID | Week | Question | Independent variable | Held fixed | Measurement |
 | --- | --- | --- | --- | --- | --- |
-| E1 | 5 | Why scale by 1/√d_k? | d_k; scaled versus unscaled | random Q, K, V; seed | softmax entropy, ‖∂L/∂S‖, max probability |
-| E2 | 7 | Does RMSNorm match LayerNorm? | norm type (plus one high learning rate) | model, data, tokens, schedule | validation loss, loss spikes, gradient-norm variance |
-| E3 | 7 | Which schedule converges fastest? | constant / cosine / warmup-stable-decay | model, peak learning rate, tokens | steps to a target validation loss; final loss |
-| E4 | 7 | Width or depth at equal compute? | 3 shapes at equal FLOPs | tokens, data, schedule | validation loss at equal compute |
-| E5 | 8 | How much does the KV cache buy? | cache on/off, sequence length, batch | model, hardware | tokens/s, memory |
-| E6 | 8 | Can I predict peak memory? | batch, sequence length, precision | model | predicted versus measured bytes |
-| E7 | 8 | Is my data parallelism correct and fast? | 1 versus 2 processes | global batch, seed | weight difference after N steps; throughput |
-| E8 | 7 | Optional: does data quality matter at this scale? | filtered versus unfiltered | tokens, model | validation loss on a clean held-out set |
+| E1 | 0 | Why scale by 1/√d_k? | d_k; scaled versus unscaled | random Q, K, V; seed | softmax entropy, ‖∂L/∂S‖, max probability |
+| E2 | 2 | Does RMSNorm match LayerNorm? | norm type (plus one high learning rate) | model, data, tokens, schedule | validation loss, loss spikes, gradient-norm variance |
+| E3 | 2 | Which schedule converges fastest? | constant / cosine / warmup-stable-decay | model, peak learning rate, tokens | steps to a target validation loss; final loss |
+| E4 | 2 | Width or depth at equal compute? | 3 shapes at equal FLOPs | tokens, data, schedule | validation loss at equal compute |
+| E5 | 3 | How much does the KV cache buy? | cache on/off, sequence length, batch | model, hardware | tokens/s, memory |
+| E6 | 3 | Can I predict peak memory? | batch, sequence length, precision | model | predicted versus measured bytes |
+| E7 | 3 | Is my data parallelism correct and fast? | 1 versus 2 processes | global batch, seed | weight difference after N steps; throughput |
+| E8 | 2 | Optional: does data quality matter at this scale? | filtered versus unfiltered | tokens, model | validation loss on a clean held-out set |
 
 E2, E3 and E4 are the three controlled ablations the month requires. Use at least two
 seeds per arm and report the spread, not only the mean.
@@ -316,10 +316,10 @@ seeds per arm and report the spread, not only the mean.
 | Milestone | Due | Evidence |
 | --- | --- | --- |
 | M0 Foundation | done | Repository layout, CI, bigram baseline |
-| [M1 Representation](#m1-representation-end-of-week-5) | end of week 5 | BPE, attention fwd/bwd tests, E1 |
-| [M2 Architecture](#m2-architecture-end-of-week-6) | end of week 6 | `TransformerLM`, parameter count test, KV-cache test |
-| [M3 Trained model](#m3-trained-model-end-of-week-7) | end of week 7 | Trained model, E2–E4 |
-| [M4 Systems](#m4-systems-end-of-week-8) | end of week 8 | Profiler, E5–E7 |
+| [M1 Representation](#m1-representation-end-of-week-0) | end of week 0 | BPE, attention fwd/bwd tests, E1 |
+| [M2 Architecture](#m2-architecture-end-of-week-1) | end of week 1 | `TransformerLM`, parameter count test, KV-cache test |
+| [M3 Trained model](#m3-trained-model-end-of-week-2) | end of week 2 | Trained model, E2–E4 |
+| [M4 Systems](#m4-systems-end-of-week-3) | end of week 3 | Profiler, E5–E7 |
 | [M5 Graduation](#m5-graduation) | end of month | `docs/report.md` |
 
 ### M5 Graduation
