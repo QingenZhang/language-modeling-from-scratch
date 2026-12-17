@@ -12,8 +12,9 @@ summary of each, and which plan section it serves.
 | [Lectures](lectures.md) | All 19 lectures: format, link, summary, plan sections |
 | [Assignments](assignments.md) | A1–A5: repos, handouts, and A1/A2 problems mapped to plan sections |
 
-Everything here is a link or our own summary. Nothing from the course is copied into
-this repository; see [licensing](#licensing).
+Everything here is a link or our own summary. The one piece of course code is
+Assignment 1, included as a pinned git submodule (MIT) so its tests can check our
+modules; see [using the assignments](#using-the-assignments-here) and [licensing](#licensing).
 
 ## Where things are
 
@@ -73,21 +74,37 @@ Lecture links go to [lectures.md](lectures.md), which links on to the slides and
 ## Using the assignments here
 
 Our modules follow the plan's own names and tests, not A1's, but the A1 handout is the
-precise specification for most of weeks 0–2. Two ways to use it:
+precise specification for most of weeks 0–2. Use it two ways:
 
 - **As a specification.** Read the handout section listed above before writing the
   test for a component.
-- **As an external check.** A1's test suite calls your code through
-  `tests/adapters.py`. Wiring our modules into a local clone of
-  `assignment1-basics` gives a second, independent test suite. This needs a local
-  clone; nothing from the course is vendored here.
+- **As an external check.** A1's repo is a git submodule at
+  [`third_party/cs336-assignment1-basics`](../../third_party/), pinned to a fixed commit.
+  Its test suite calls student code through `tests/adapters.py`;
+  [`scripts/cs336_a1/adapters.py`](../../scripts/cs336_a1/adapters.py) is our version,
+  which points those calls at `lm_scratch`. Tests whose adapter is not connected yet
+  are skipped, so the suite turns into real checks one component at a time. CI runs
+  it as the `cs336-a1` job.
+
+```sh
+git submodule update --init third_party/cs336-assignment1-basics
+uv run --locked --with einops --with jaxtyping --with psutil --with tiktoken \
+    python scripts/cs336_a1/run_tests.py -k rmsnorm     # any pytest arguments
+```
+
+When a component lands, override its adapter in `scripts/cs336_a1/adapters.py` (the
+file's docstring has an example) and its A1 tests start running. The submodule is
+never edited; to move to a newer A1, run
+`git -C third_party/cs336-assignment1-basics pull` and commit the new pointer.
+The tokenizer tests download the GPT-2 vocabulary through `tiktoken` on first use.
 
 ## Licensing
 
 - The [lectures repo](https://github.com/stanford-cs336/lectures) shows no license, so
   slides, lecture code and videos are linked, never copied.
-- The assignment repos are labelled MIT on GitHub. Even so, this repository links the
-  handouts and code instead of copying them, and the summaries here are our own.
+- The assignment repos are MIT licensed (copyright Stanford University). Assignment 1
+  is a git submodule, so its code and license stay in its own repository and are
+  referenced, not copied. Handouts are linked, and the summaries here are our own.
 - If you take CS336 for credit, follow the course's honor code and AI policy; this
   repository is independent study.
 

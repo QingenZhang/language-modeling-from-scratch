@@ -26,6 +26,8 @@ explicit = true
 
 [tool.ruff]
 line-length = 100
+# Upstream course code (git submodules) keeps its own style.
+extend-exclude = ["third_party"]
 
 [tool.ruff.lint]
 extend-select = ["I", "UP"]

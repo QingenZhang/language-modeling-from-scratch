@@ -30,6 +30,10 @@ uv run --locked pytest -q                                # tests
 uv run --locked ruff check . && uv run --locked ruff format --check .
 ```
 
+CS336 Assignment 1's own test suite also runs against this code; see
+[CS336 course map · using the assignments](docs/cs336/README.md#using-the-assignments-here).
+Clone with `--recurse-submodules`, or run `git submodule update --init`, to fetch it.
+
 ## How this repository is organized
 
 ```text
@@ -44,6 +48,8 @@ src/lm_scratch/
 tests/               mirrors src/: tests/<area>/test_<file>.py
 experiments/
   eNN-<slug>/        README (question → conclusion), configs, results/
+scripts/cs336_a1/    runs CS336 Assignment 1's tests against our modules
+third_party/         CS336 Assignment 1 as a pinned git submodule (MIT)
 ```
 
 Every component lives in four places: a **concept note**, **code**, **tests** and,

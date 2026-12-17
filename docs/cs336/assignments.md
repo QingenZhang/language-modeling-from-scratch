@@ -19,7 +19,9 @@ non-students can train locally instead, after downloading tokenized data.
 
 Handout version 26.0.3 (Spring 2026). Section numbers and problem names below come from
 that version; point values in brackets. The data (TinyStories and an OpenWebText sample)
-is downloaded as the repo README describes.
+is downloaded as the repo README describes. The repo is a submodule at
+`third_party/cs336-assignment1-basics`, and its tests run against our modules; see
+[using the assignments](README.md#using-the-assignments-here).
 
 | Handout section | Problems | Plan |
 | --- | --- | --- |
