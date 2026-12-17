@@ -1,0 +1,34 @@
+[project]
+name = "lm-scratch"
+version = "0.1.0"
+description = "Language modeling experiments following Stanford CS336"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+    "numpy>=2.4,<3",
+    "torch~=2.11.0",
+]
+
+[dependency-groups]
+dev = ["pytest>=9,<10", "ruff>=0.15,<1"]
+
+[build-system]
+requires = ["uv_build>=0.11,<0.14"]
+build-backend = "uv_build"
+
+# Avoid downloading CUDA libraries on CPU development machines.
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu", marker = "sys_platform == 'linux' or sys_platform == 'win32'" }]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+extend-select = ["I", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
