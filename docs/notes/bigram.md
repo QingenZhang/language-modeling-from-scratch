@@ -2,7 +2,7 @@
 
 Code: [`src/lm_scratch/baselines/bigram.py`](../../src/lm_scratch/baselines/bigram.py) ·
 Tests: [`tests/baselines/test_bigram.py`](../../tests/baselines/test_bigram.py) ·
-Next: [Study §5.1 Byte-pair encoding](../study-plan.md#51-byte-pair-encoding)
+Next: [Study §0.1 Byte-pair encoding](../study-plan.md#01-byte-pair-encoding)
 
 ## What it does
 
