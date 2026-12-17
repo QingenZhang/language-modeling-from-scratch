@@ -44,6 +44,8 @@ hardware in every experiment.
 
 ### 0.1 Byte-pair encoding
 
+**CS336:** [L01](cs336/lectures.md#l01-overview-tokenization) · A1 §2 `unicode1`, `unicode2`, `train_bpe`, `tokenizer`, `tokenizer_experiments` ([course map](cs336/README.md#plan-section--course-material))
+
 Files: `tokenizer/bpe.py` · `tests/tokenizer/test_bpe.py` · slug `bpe`
 
 - `train_bpe(text, vocab_size, special_tokens) -> (vocab, merges)`: byte-level, with
@@ -57,6 +59,8 @@ Files: `tokenizer/bpe.py` · `tests/tokenizer/test_bpe.py` · slug `bpe`
 
 ### 0.2 Embeddings and weight tying
 
+**CS336:** [L02](cs336/lectures.md#l02-pytorch-einops-resource-accounting) (parameter counting), [L03](cs336/lectures.md#l03-architectures-hyperparameters) · A1 §3.3 `linear`, `embedding`. A1 uses an untied LM head; tying is this repo's addition ([course map](cs336/README.md#plan-section--course-material))
+
 Files: `model/layers.py` · slug `embedding`
 
 - `Linear` and `Embedding` as `nn.Module`s with explicit `nn.Parameter`s and
@@ -66,6 +70,8 @@ Files: `model/layers.py` · slug `embedding`
 
 ### 0.3 Positional encoding
 
+**CS336:** [L03](cs336/lectures.md#l03-architectures-hyperparameters) · A1 §7.3 `no_pos_emb` (ablation) ([course map](cs336/README.md#plan-section--course-material))
+
 Files: `model/positional.py` · slug `positional`
 
 - Sinusoidal and learned absolute positional embeddings, used until RoPE lands in 1.3
@@ -74,6 +80,8 @@ Files: `model/positional.py` · slug `positional`
   is not.
 
 ### 0.4 Scaled dot-product attention
+
+**CS336:** [L03](cs336/lectures.md#l03-architectures-hyperparameters) · A1 §3.4.4 `softmax`, `scaled_dot_product_attention` ([course map](cs336/README.md#plan-section--course-material))
 
 Files: `model/attention.py` · slug `attention`
 
@@ -85,6 +93,8 @@ Files: `model/attention.py` · slug `attention`
 
 ### 0.5 Multi-head attention
 
+**CS336:** [L03](cs336/lectures.md#l03-architectures-hyperparameters) · A1 §3.4.5 `multihead_self_attention` ([course map](cs336/README.md#plan-section--course-material))
+
 Files: `model/attention.py` · slug `multi-head-attention`
 
 - `MultiHeadSelfAttention(d_model, n_heads)` with one fused QKV projection, using
@@ -92,6 +102,8 @@ Files: `model/attention.py` · slug `multi-head-attention`
 - Test: matches a per-head loop implementation.
 
 ### 0.6 Causal masking
+
+**CS336:** A1 §3.4.5 `multihead_self_attention` ([course map](cs336/README.md#plan-section--course-material))
 
 Files: `model/attention.py` · slug `causal-mask`
 
@@ -108,11 +120,15 @@ written up; `notes/attention.md` holds derivation D1.
 
 ### 1.1 Residual connections and pre-norm
 
+**CS336:** [L03](cs336/lectures.md#l03-architectures-hyperparameters) · A1 §3.4 `transformer_block`; §7.3 `pre_norm_ablation` ([course map](cs336/README.md#plan-section--course-material))
+
 Files: `model/transformer.py` (`Block`) · slug `pre-norm`
 
 - `Block` with `norm="pre" | "post"` so that ablations can switch it from config.
 
 ### 1.2 RMSNorm
+
+**CS336:** [L03](cs336/lectures.md#l03-architectures-hyperparameters) · A1 §3.4.1 `rmsnorm`; §7.3 `layer_norm_ablation` (removes the norm, unlike our E2) ([course map](cs336/README.md#plan-section--course-material))
 
 Files: `model/norm.py` · slug `rmsnorm`
 
@@ -122,6 +138,8 @@ Files: `model/norm.py` · slug `rmsnorm`
 
 ### 1.3 Rotary positional embeddings
 
+**CS336:** [L03](cs336/lectures.md#l03-architectures-hyperparameters) · A1 §3.4.3 `rope` ([course map](cs336/README.md#plan-section--course-material))
+
 Files: `model/rope.py` · slug `rope`
 
 - Precomputed cos/sin buffers; applied to *q* and *k* only.
@@ -130,12 +148,16 @@ Files: `model/rope.py` · slug `rope`
 
 ### 1.4 SwiGLU
 
+**CS336:** [L03](cs336/lectures.md#l03-architectures-hyperparameters) · A1 §3.4.2 `positionwise_feedforward`; §7.3 `swiglu_ablation` ([course map](cs336/README.md#plan-section--course-material))
+
 Files: `model/ffn.py` · slug `swiglu`
 
 - `SwiGLU(d_model, d_ff)` and a `GeluMLP` for comparison; `d_ff` defaults to
   8/3 · d_model rounded to a multiple of 64.
 
 ### 1.5 Grouped-query attention
+
+**CS336:** [L10](cs336/lectures.md#l10-inference) (shrinking the KV cache), [L04](cs336/lectures.md#l04-attention-alternatives-and-mixture-of-experts) · Not in A1 ([course map](cs336/README.md#plan-section--course-material))
 
 Files: `model/attention.py` · slug `gqa`
 
@@ -145,6 +167,8 @@ Files: `model/attention.py` · slug `gqa`
 
 ### 1.6 KV caching
 
+**CS336:** [L10](cs336/lectures.md#l10-inference) · Not in A1; A1 §6 `decoding` is the uncached baseline ([course map](cs336/README.md#plan-section--course-material))
+
 Files: `model/kv_cache.py`, `training/generate.py` · slug `kv-cache`
 
 - Preallocated cache per layer; `generate(model, prompt, max_new_tokens,
@@ -153,6 +177,8 @@ Files: `model/kv_cache.py`, `training/generate.py` · slug `kv-cache`
   (`torch.allclose` in fp32).
 
 ### 1.7 Decoder-only transformer
+
+**CS336:** [L03](cs336/lectures.md#l03-architectures-hyperparameters) · A1 §3.1, §3.5 `transformer_lm`, `transformer_accounting` ([course map](cs336/README.md#plan-section--course-material))
 
 Files: `model/transformer.py` (`TransformerLM`, `ModelConfig`) · slug `transformer`
 
@@ -176,6 +202,8 @@ three questions.
 
 ### 2.1 Training loop and data pipeline
 
+**CS336:** [L02](cs336/lectures.md#l02-pytorch-einops-resource-accounting) · A1 §4.1–4.3 `cross_entropy`, `adamw`; §5 `data_loading`, `checkpointing`, `training_together` ([course map](cs336/README.md#plan-section--course-material))
+
 Files: `training/data.py`, `training/loss.py`, `training/optim.py`, `training/train.py`
 · slug `training-loop`
 
@@ -190,12 +218,16 @@ Files: `training/data.py`, `training/loss.py`, `training/optim.py`, `training/tr
 
 ### 2.2 Learning-rate schedules and warmup
 
+**CS336:** [L03](cs336/lectures.md#l03-architectures-hyperparameters), [L11](cs336/lectures.md#l11-scaling-laws-part-2) · A1 §4.4 `learning_rate_schedule`; §4.2 `learning_rate_tuning`; §7.2 `learning_rate` ([course map](cs336/README.md#plan-section--course-material))
+
 Files: `training/schedule.py` · slug `lr-schedule` · used by **E3**
 
 - Constant, linear warmup with cosine decay, and warmup-stable-decay, all as pure
   functions of the step.
 
 ### 2.3 Batch size and gradient accumulation
+
+**CS336:** [L02](cs336/lectures.md#l02-pytorch-einops-resource-accounting) · A1 §7.2 `batch_size_experiment` ([course map](cs336/README.md#plan-section--course-material))
 
 Files: `training/train.py` · slug `grad-accum`
 
@@ -204,12 +236,16 @@ Files: `training/train.py` · slug `grad-accum`
 
 ### 2.4 Mixed precision
 
+**CS336:** [L02](cs336/lectures.md#l02-pytorch-einops-resource-accounting), [L05](cs336/lectures.md#l05-gpus-tpus) · A2 `mixed_precision_accumulation`, `benchmarking_mixed_precision` ([course map](cs336/README.md#plan-section--course-material))
+
 Files: `training/train.py` · slug `mixed-precision`
 
 - `torch.autocast` with bf16; fp32 master weights and optimizer state. Record the
   speed and memory difference against fp32 in `notes/mixed-precision.md`.
 
 ### 2.5 Gradient clipping and instability
+
+**CS336:** [L03](cs336/lectures.md#l03-architectures-hyperparameters) (stability tricks) · A1 §4.5 `gradient_clipping`; §7.2.3 debugging tips ([course map](cs336/README.md#plan-section--course-material))
 
 Files: `training/optim.py` · slug `grad-clip`
 
@@ -218,10 +254,14 @@ Files: `training/optim.py` · slug `grad-clip`
 
 ### 2.6 Data quality
 
+**CS336:** [L13](cs336/lectures.md#l13-data-sources-datasets), [L14](cs336/lectures.md#l14-data-filtering-deduplication-mixing-synthetic-data) · A4 (after Month 2) ([course map](cs336/README.md#plan-section--course-material))
+
 Slug `data-quality`. Optional experiment E8: train on a deduplicated subset and on an
 unfiltered subset of the same token count.
 
 ### 2.7 Model size versus training tokens
+
+**CS336:** [L09](cs336/lectures.md#l09-scaling-laws-part-1), [L11](cs336/lectures.md#l11-scaling-laws-part-2), [L02](cs336/lectures.md#l02-pytorch-einops-resource-accounting) (6ND) · A1 `transformer_accounting`, `adamw_accounting`; A3 (after Month 2) ([course map](cs336/README.md#plan-section--course-material))
 
 Slug `scaling`. `systems/accounting.py::flops_per_token(config)` (≈ 6N plus attention)
 sets equal-compute budgets for **E4**.
@@ -237,10 +277,14 @@ E3 and E4 are written up, each with at least two seeds per arm.
 
 ### 3.1 GPU memory hierarchy and arithmetic intensity
 
+**CS336:** [L05](cs336/lectures.md#l05-gpus-tpus), [L02](cs336/lectures.md#l02-pytorch-einops-resource-accounting) (roofline), [L06](cs336/lectures.md#l06-kernels-triton) ([course map](cs336/README.md#plan-section--course-material))
+
 Slug `arithmetic-intensity`. A short script that benchmarks a matmul and an elementwise
 op across sizes and plots achieved FLOP/s against arithmetic intensity on a roofline.
 
 ### 3.2 Profiling
+
+**CS336:** [L06](cs336/lectures.md#l06-kernels-triton) · A2 §1.1 `benchmarking_script`, `nsys_profile` ([course map](cs336/README.md#plan-section--course-material))
 
 Files: `systems/profile.py` · slug `profiling`
 
@@ -250,12 +294,16 @@ Files: `systems/profile.py` · slug `profiling`
 
 ### 3.3 Memory budget
 
+**CS336:** [L02](cs336/lectures.md#l02-pytorch-einops-resource-accounting) · A1 `adamw_accounting`; A2 `memory_profiling` ([course map](cs336/README.md#plan-section--course-material))
+
 Files: `systems/accounting.py` · slug `memory-budget` · used by **E6**
 
 - `memory_budget(config, batch, dtype)` returns parameters, gradients, optimizer state
   and estimated activations in bytes, **before** anything is allocated.
 
 ### 3.4 Data parallelism and all-reduce
+
+**CS336:** [L07](cs336/lectures.md#l07-parallelism-part-1) · A2 §2 `distributed_communication_single_node`, `naive_ddp`, `ddp_overlap_*` ([course map](cs336/README.md#plan-section--course-material))
 
 Files: `systems/ddp.py` · slug `ddp` · used by **E7**
 
@@ -266,10 +314,14 @@ Files: `systems/ddp.py` · slug `ddp` · used by **E7**
 
 ### 3.5 Tensor and pipeline parallelism
 
+**CS336:** [L07](cs336/lectures.md#l07-parallelism-part-1), [L08](cs336/lectures.md#l08-parallelism-part-2) · A2 `communication_accounting` ([course map](cs336/README.md#plan-section--course-material))
+
 Study only. Optional: a two-process column/row-parallel MLP that matches the
 single-process output.
 
 ### 3.6 Memory-efficient attention
+
+**CS336:** [L05](cs336/lectures.md#l05-gpus-tpus), [L06](cs336/lectures.md#l06-kernels-triton) · A2 §1.2–1.3 `pytorch_attention`, `flash_forward`, `flash_backward` ([course map](cs336/README.md#plan-section--course-material))
 
 Files: `model/attention.py` (`tiled_attention`) · slug `flash-attention`
 
@@ -277,6 +329,8 @@ Files: `model/attention.py` (`tiled_attention`) · slug `flash-attention`
   It shows the algorithm; it is not a fast kernel. A Triton kernel is a stretch goal.
 
 ### 3.7 Inference batching and KV-cache memory
+
+**CS336:** [L10](cs336/lectures.md#l10-inference) · A1 §6 `decoding` ([course map](cs336/README.md#plan-section--course-material))
 
 Files: `systems/bench_inference.py` · slug `inference` · used by **E5**
 
@@ -338,7 +392,8 @@ after the README. Every claim links to code or an experiment.
 
 ## After Month 2
 
-The remaining CS336 assignments extend the same codebase:
+The remaining CS336 assignments extend the same codebase (details in
+[the assignment index](cs336/assignments.md)):
 [2 · Systems](https://github.com/stanford-cs336/assignment2-systems) (Triton
 FlashAttention, sharded optimizer),
 [3 · Scaling](https://github.com/stanford-cs336/assignment3-scaling) (fit a scaling law

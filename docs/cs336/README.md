@@ -1,0 +1,96 @@
+# CS336 course map
+
+[Stanford CS336: Language Modeling from Scratch](https://cs336.stanford.edu/) (Spring 2026,
+Tatsunori Hashimoto and Percy Liang) is the backbone of this repository's
+[study plan](../study-plan.md) and [build plan](../build-plan.md). This folder is a
+navigable index of the course: where each lecture, video and assignment lives, a short
+summary of each, and which plan section it serves.
+
+| Read | For |
+| --- | --- |
+| [Plan section → course material](#plan-section--course-material) | Below: for each component 0.1–3.7, the lecture and assignment problem to use |
+| [Lectures](lectures.md) | All 19 lectures: format, link, summary, plan sections |
+| [Assignments](assignments.md) | A1–A5: repos, handouts, and A1/A2 problems mapped to plan sections |
+
+Everything here is a link or our own summary. Nothing from the course is copied into
+this repository; see [licensing](#licensing).
+
+## Where things are
+
+| Material | Where | Notes |
+| --- | --- | --- |
+| Course site and schedule | [cs336.stanford.edu](https://cs336.stanford.edu/) | Dates, lecturers, assignment deadlines |
+| Executable lectures (01, 02, 06, 07, 10, 12, 13, 14, 17) | `https://cs336.stanford.edu/lectures/?trace=lecture_NN` | Percy's lectures are Python programs you step through in the browser; links in [lectures.md](lectures.md) |
+| Slide lectures (03, 04, 05, 08, 09, 11, 15, 16) | [stanford-cs336/lectures](https://github.com/stanford-cs336/lectures) as `lecture_NN.pdf` | Tatsu's lectures |
+| Lecture source code | [stanford-cs336/lectures](https://github.com/stanford-cs336/lectures) | `lecture_NN.py`; the repo README explains how to render them locally |
+| Videos | [YouTube playlist, Spring 2026](https://www.youtube.com/watch?v=JuoVZkPBiKk&list=PLoROMvodv4rMqXOcazWaTUHhq-yembLCV) | One video per lecture, in schedule order |
+| Assignments | [github.com/stanford-cs336](https://github.com/stanford-cs336) | Each repo has the handout PDF, a test suite and `tests/adapters.py`; see [assignments.md](assignments.md) |
+| Earlier offerings | [Spring 2025](https://cs336.stanford.edu/spring2025/) · [Spring 2024](https://cs336.stanford.edu/spring2024/) | Useful second explanations of the same topics |
+| AI-use policy | [Course AI policy](https://docs.google.com/document/d/1SZAlExB1qAc9izHt54gwunNpjKE6wXb8Y7yA_e-baK8) | Binding only if you take the course for credit |
+| GPU rental for self-study | [Modal](https://modal.com/pricing) · [Lambda](https://lambda.ai/pricing) · [RunPod](https://www.runpod.io/pricing) · [Nebius](https://nebius.com/prices) · [Together](https://www.together.ai/pricing#gpu-clusters) | Listed by the course; see [build plan · Hardware](../build-plan.md#hardware) |
+
+The 2026 course page lists no separate reading list. The papers for each week are in the
+[study plan](../study-plan.md) and the lectures cite their own sources.
+
+## Plan section → course material
+
+"A1 §3.4.1 `rmsnorm`" means section 3.4.1 of the
+[Assignment 1 handout](https://github.com/stanford-cs336/assignment1-basics/blob/main/cs336_assignment1_basics.pdf)
+(numbering from version 26.0.3), problem `rmsnorm`. A2 problems are named as in the
+[Assignment 2 handout](https://github.com/stanford-cs336/assignment2-systems/blob/main/cs336_assignment2_systems.pdf).
+Lecture links go to [lectures.md](lectures.md), which links on to the slides and videos.
+
+| # | Component | Lectures | Assignment |
+| --- | --- | --- | --- |
+| 0.1 | [Byte-pair encoding](../study-plan.md#01-byte-pair-encoding) | [L01](lectures.md#l01-overview-tokenization) | A1 §2 `unicode1`, `unicode2`, `train_bpe`, `tokenizer`, `tokenizer_experiments` |
+| 0.2 | [Embeddings and weight tying](../study-plan.md#02-embeddings-and-weight-tying) | [L02](lectures.md#l02-pytorch-einops-resource-accounting) (parameter counting), [L03](lectures.md#l03-architectures-hyperparameters) | A1 §3.3 `linear`, `embedding`. A1 uses an untied LM head; tying is this repo's addition |
+| 0.3 | [Positional encoding](../study-plan.md#03-positional-encoding) | [L03](lectures.md#l03-architectures-hyperparameters) | A1 §7.3 `no_pos_emb` (ablation) |
+| 0.4 | [Scaled dot-product attention](../study-plan.md#04-scaled-dot-product-attention) | [L03](lectures.md#l03-architectures-hyperparameters) | A1 §3.4.4 `softmax`, `scaled_dot_product_attention` |
+| 0.5 | [Multi-head attention](../study-plan.md#05-multi-head-attention) | [L03](lectures.md#l03-architectures-hyperparameters) | A1 §3.4.5 `multihead_self_attention` |
+| 0.6 | [Causal masking](../study-plan.md#06-causal-masking) | | A1 §3.4.5 `multihead_self_attention` |
+| 1.1 | [Residual connections and pre-norm](../study-plan.md#11-residual-connections-and-pre-norm) | [L03](lectures.md#l03-architectures-hyperparameters) | A1 §3.4 `transformer_block`; §7.3 `pre_norm_ablation` |
+| 1.2 | [RMSNorm](../study-plan.md#12-rmsnorm) | [L03](lectures.md#l03-architectures-hyperparameters) | A1 §3.4.1 `rmsnorm`; §7.3 `layer_norm_ablation` (removes the norm, unlike our E2) |
+| 1.3 | [Rotary positional embeddings](../study-plan.md#13-rotary-positional-embeddings) | [L03](lectures.md#l03-architectures-hyperparameters) | A1 §3.4.3 `rope` |
+| 1.4 | [SwiGLU](../study-plan.md#14-swiglu) | [L03](lectures.md#l03-architectures-hyperparameters) | A1 §3.4.2 `positionwise_feedforward`; §7.3 `swiglu_ablation` |
+| 1.5 | [Grouped-query attention](../study-plan.md#15-grouped-query-attention) | [L10](lectures.md#l10-inference) (shrinking the KV cache), [L04](lectures.md#l04-attention-alternatives-and-mixture-of-experts) | Not in A1 |
+| 1.6 | [KV caching](../study-plan.md#16-kv-caching) | [L10](lectures.md#l10-inference) | Not in A1; A1 §6 `decoding` is the uncached baseline |
+| 1.7 | [Decoder-only transformer](../study-plan.md#17-decoder-only-transformer) | [L03](lectures.md#l03-architectures-hyperparameters) | A1 §3.1, §3.5 `transformer_lm`, `transformer_accounting` |
+| 2.1 | [Training loop and data pipeline](../study-plan.md#21-training-loop-and-data-pipeline) | [L02](lectures.md#l02-pytorch-einops-resource-accounting) | A1 §4.1–4.3 `cross_entropy`, `adamw`; §5 `data_loading`, `checkpointing`, `training_together` |
+| 2.2 | [Learning-rate schedules and warmup](../study-plan.md#22-learning-rate-schedules-and-warmup) | [L03](lectures.md#l03-architectures-hyperparameters), [L11](lectures.md#l11-scaling-laws-part-2) | A1 §4.4 `learning_rate_schedule`; §4.2 `learning_rate_tuning`; §7.2 `learning_rate` |
+| 2.3 | [Batch size and gradient accumulation](../study-plan.md#23-batch-size-and-gradient-accumulation) | [L02](lectures.md#l02-pytorch-einops-resource-accounting) | A1 §7.2 `batch_size_experiment` |
+| 2.4 | [Mixed precision](../study-plan.md#24-mixed-precision) | [L02](lectures.md#l02-pytorch-einops-resource-accounting), [L05](lectures.md#l05-gpus-tpus) | A2 `mixed_precision_accumulation`, `benchmarking_mixed_precision` |
+| 2.5 | [Gradient clipping and instability](../study-plan.md#25-gradient-clipping-and-instability) | [L03](lectures.md#l03-architectures-hyperparameters) (stability tricks) | A1 §4.5 `gradient_clipping`; §7.2.3 debugging tips |
+| 2.6 | [Data quality](../study-plan.md#26-data-quality) | [L13](lectures.md#l13-data-sources-datasets), [L14](lectures.md#l14-data-filtering-deduplication-mixing-synthetic-data) | A4 (after Month 2) |
+| 2.7 | [Model size versus training tokens](../study-plan.md#27-model-size-versus-training-tokens) | [L09](lectures.md#l09-scaling-laws-part-1), [L11](lectures.md#l11-scaling-laws-part-2), [L02](lectures.md#l02-pytorch-einops-resource-accounting) (6ND) | A1 `transformer_accounting`, `adamw_accounting`; A3 (after Month 2) |
+| 3.1 | [GPU memory hierarchy and arithmetic intensity](../study-plan.md#31-gpu-memory-hierarchy-and-arithmetic-intensity) | [L05](lectures.md#l05-gpus-tpus), [L02](lectures.md#l02-pytorch-einops-resource-accounting) (roofline), [L06](lectures.md#l06-kernels-triton) | |
+| 3.2 | [Profiling](../study-plan.md#32-profiling) | [L06](lectures.md#l06-kernels-triton) | A2 §1.1 `benchmarking_script`, `nsys_profile` |
+| 3.3 | [Memory budget](../study-plan.md#33-memory-budget) | [L02](lectures.md#l02-pytorch-einops-resource-accounting) | A1 `adamw_accounting`; A2 `memory_profiling` |
+| 3.4 | [Data parallelism and all-reduce](../study-plan.md#34-data-parallelism-and-all-reduce) | [L07](lectures.md#l07-parallelism-part-1) | A2 §2 `distributed_communication_single_node`, `naive_ddp`, `ddp_overlap_*` |
+| 3.5 | [Tensor and pipeline parallelism](../study-plan.md#35-tensor-and-pipeline-parallelism) | [L07](lectures.md#l07-parallelism-part-1), [L08](lectures.md#l08-parallelism-part-2) | A2 `communication_accounting` |
+| 3.6 | [Memory-efficient attention](../study-plan.md#36-memory-efficient-attention) | [L05](lectures.md#l05-gpus-tpus), [L06](lectures.md#l06-kernels-triton) | A2 §1.2–1.3 `pytorch_attention`, `flash_forward`, `flash_backward` |
+| 3.7 | [Inference batching and KV-cache memory](../study-plan.md#37-inference-batching-and-kv-cache-memory) | [L10](lectures.md#l10-inference) | A1 §6 `decoding` |
+
+## Using the assignments here
+
+Our modules follow the plan's own names and tests, not A1's, but the A1 handout is the
+precise specification for most of weeks 0–2. Two ways to use it:
+
+- **As a specification.** Read the handout section listed above before writing the
+  test for a component.
+- **As an external check.** A1's test suite calls your code through
+  `tests/adapters.py`. Wiring our modules into a local clone of
+  `assignment1-basics` gives a second, independent test suite. This needs a local
+  clone; nothing from the course is vendored here.
+
+## Licensing
+
+- The [lectures repo](https://github.com/stanford-cs336/lectures) shows no license, so
+  slides, lecture code and videos are linked, never copied.
+- The assignment repos are labelled MIT on GitHub. Even so, this repository links the
+  handouts and code instead of copying them, and the summaries here are our own.
+- If you take CS336 for credit, follow the course's honor code and AI policy; this
+  repository is independent study.
+
+*Inventoried from cs336.stanford.edu and github.com/stanford-cs336 on 2026-12-17.
+Summaries of the PDF lectures (03, 04, 05, 08, 09, 11, 15, 16) are based on their titles
+and the Spring 2025 versions of the same lectures; check the slides.*

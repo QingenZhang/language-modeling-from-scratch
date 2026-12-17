@@ -11,6 +11,7 @@ architectural choice.
 | [Study plan](docs/study-plan.md) | Concepts, readings, derivations and the questions to answer, weeks 0–3 |
 | [Build plan](docs/build-plan.md) | Modules, tests, experiments and milestones, weeks 0–3 |
 | [Component map](#component-map) | Where each component's note, code, tests and experiment live, and its status |
+| [CS336 course map](docs/cs336/README.md) | Every CS336 lecture, video and assignment problem, mapped to plan sections |
 | [Experiments](experiments/README.md) | Protocol and index of results |
 
 **Status:** M0 Foundation is done (layout, CI and a [byte bigram baseline](docs/notes/bigram.md)).
@@ -37,6 +38,7 @@ docs/
   build-plan.md      what to build and measure, same numbering
   notes/<slug>.md    one concept note per component: problem, property, experiment
   papers/            one-page reading notes
+  cs336/             index of CS336 lectures and assignments, mapped to plan sections
 src/lm_scratch/
   baselines/  tokenizer/  model/  training/  systems/
 tests/               mirrors src/: tests/<area>/test_<file>.py
