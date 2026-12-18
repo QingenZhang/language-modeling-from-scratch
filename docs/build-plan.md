@@ -3,7 +3,54 @@
 What to **implement and measure**. Its companion, the [study plan](study-plan.md), says
 what to understand. Both use the same numbered headings, so each section here has a
 partner with the same anchor in the study plan. The
-[component map](../README.md#component-map) tracks status.
+[component map](../README.md#component-map) tracks status, and the
+[build order](#build-order) says what to build next.
+
+## Build order
+
+The CS336 assignment handouts set the **order** and the **spec**: build each A1 problem
+in handout order and make its test in the A1 suite pass (see
+[using the assignments](cs336/README.md#using-the-assignments-here)). This plan sits on
+top of them. Each numbered section below adds this repository's own tests, notes and
+experiments, and some sections are **add-ons** that the assignments don't ask for. An
+add-on is built right after the A1 problem it depends on. Section numbers are topic ids
+shared with the study plan. They are not the build order, so follow this table instead.
+
+The week labels are targets. If A1 takes longer, stretch the calendar rather than drop
+the experiments, because the experiments and the report are what the assignments don't
+cover.
+
+| Step | Source | Build | Plan section |
+| --- | --- | --- | --- |
+| 1 | A1 §2 | `unicode1`, `unicode2`, `train_bpe`, `tokenizer`, `tokenizer_experiments` | [0.1](#01-byte-pair-encoding) |
+| 2 | A1 §3.3 | `linear`, `embedding` | [0.2](#02-embeddings-and-weight-tying) (weight tying comes in step 11) |
+| 3 | A1 §3.4.1 | `rmsnorm` | [1.2](#12-rmsnorm) |
+| 4 | Add-on | `LayerNorm` and `make_norm(kind)`, needed for E2 | [1.2](#12-rmsnorm) |
+| 5 | A1 §3.4.2 | `positionwise_feedforward` (SwiGLU) | [1.4](#14-swiglu) |
+| 6 | A1 §3.4.3 | `rope` | [1.3](#13-rotary-positional-embeddings) |
+| 7 | A1 §3.4.4 | `softmax`, `scaled_dot_product_attention` | [0.4](#04-scaled-dot-product-attention) |
+| 8 | Add-on | `attention_backward` (derivation D1) and experiment E1 | [0.4](#04-scaled-dot-product-attention), [E1](#experiments) |
+| 9 | A1 §3.4.5 | `multihead_self_attention` with causal mask and RoPE | [0.5](#05-multi-head-attention), [0.6](#06-causal-masking) |
+| 10 | Add-on | Sinusoidal and learned absolute positions; GQA (`n_kv_heads`) | [0.3](#03-positional-encoding), [1.5](#15-grouped-query-attention) |
+| 11 | A1 §3.4–3.5 | `transformer_block`, `transformer_lm`, `transformer_accounting` | [1.1](#11-residual-connections-and-pre-norm), [1.7](#17-decoder-only-transformer) |
+| 12 | Add-on | Weight tying; `ModelConfig` switches; `count_params` | [0.2](#02-embeddings-and-weight-tying), [1.7](#17-decoder-only-transformer) |
+| 13 | A1 §4.1–4.3 | `cross_entropy`, `learning_rate_tuning`, `adamw`, `adamw_accounting` | [2.1](#21-training-loop-and-data-pipeline), [3.3](#33-memory-budget) |
+| 14 | A1 §4.4–4.5 | `learning_rate_schedule`, `gradient_clipping` | [2.2](#22-learning-rate-schedules-and-warmup), [2.5](#25-gradient-clipping-and-instability) |
+| 15 | A1 §5 | `data_loading`, `checkpointing`, `training_together` | [2.1](#21-training-loop-and-data-pipeline) |
+| 16 | A1 §6 | `decoding` (uncached) | [1.6](#16-kv-caching) |
+| 17 | Add-on | KV cache, checked against step 16 | [1.6](#16-kv-caching) |
+| 18 | A1 §7.1–7.2 | `experiment_log`, `learning_rate`, `batch_size_experiment`, `generate` | [2.2](#22-learning-rate-schedules-and-warmup), [2.3](#23-batch-size-and-gradient-accumulation), [M3](#m3-trained-model-end-of-week-2) |
+| 19 | A1 §7.3 | `layer_norm_ablation`, `pre_norm_ablation`, `no_pos_emb`, `swiglu_ablation` | [1.1](#11-residual-connections-and-pre-norm)–[1.4](#14-swiglu) |
+| 20 | Add-on | E2 (RMSNorm versus LayerNorm), E3 (schedules), E4 (width versus depth), optional E8 | [Experiments](#experiments) |
+| 21 | A1 §7.4–7.5 | `main_experiment` on OpenWebText | [M5](#m5-graduation) |
+| 22 | A2 | Profiling, mixed precision, memory profiling | [3.2](#32-profiling), [2.4](#24-mixed-precision), [3.3](#33-memory-budget) |
+| 23 | Add-on | E5 (KV-cache speed), E6 (predicted versus measured memory) | [Experiments](#experiments), [3.7](#37-inference-batching-and-kv-cache-memory) |
+| 24 | A2 | Attention baseline, `torch.compile`, FlashAttention-2 in Triton (NVIDIA GPU) | [3.6](#36-memory-efficient-attention) |
+| 25 | A2 | Communication, DDP variants, `communication_accounting`, optimizer sharding | [3.4](#34-data-parallelism-and-all-reduce), [3.5](#35-tensor-and-pipeline-parallelism), [3.3](#33-memory-budget) |
+| 26 | Add-on | E7 (1 versus 2 processes on `gloo`) and the report | [E7](#experiments), [M5](#m5-graduation) |
+
+Sections 2.6, 2.7 and 3.1 are reading and accounting that run alongside these steps.
+A3, A4 and A5 follow [after Month 2](#after-month-2).
 
 ## Ground rules
 

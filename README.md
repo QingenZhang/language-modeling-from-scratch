@@ -9,13 +9,16 @@ architectural choice.
 | Read | For |
 | --- | --- |
 | [Study plan](docs/study-plan.md) | Concepts, readings, derivations and the questions to answer, weeks 0–3 |
-| [Build plan](docs/build-plan.md) | Modules, tests, experiments and milestones, weeks 0–3 |
+| [Build plan](docs/build-plan.md) | Build order (CS336 handout order plus this repo's add-ons), modules, tests, experiments and milestones |
 | [Component map](#component-map) | Where each component's note, code, tests and experiment live, and its status |
 | [CS336 course map](docs/cs336/README.md) | Every CS336 lecture, video and assignment problem, mapped to plan sections |
 | [Experiments](experiments/README.md) | Protocol and index of results |
 
 **Status:** M0 Foundation is done (layout, CI and a [byte bigram baseline](docs/notes/bigram.md)).
-Next: [M1 Representation](docs/build-plan.md#m1-representation-end-of-week-0).
+Next: step 1 of the [build order](docs/build-plan.md#build-order), the BPE tokenizer.
+
+The CS336 assignments set the build order and their test suites are the spec. This
+repository adds its own tests, notes, experiments E1–E8 and the final report on top.
 
 ## Quick start
 
