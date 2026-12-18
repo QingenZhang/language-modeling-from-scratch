@@ -23,7 +23,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          submodules: true
+          persist-credentials: false
+      # The submodule is a private repository. CS336_A1_TOKEN (a repository secret) is a
+      # read-only token for it; without one, as on pull requests from forks, the script
+      # falls back to Stanford's public A1 and says so in the log.
+      - name: Fetch the A1 submodule
+        env:
+          CS336_A1_TOKEN: ${{ secrets.CS336_A1_TOKEN }}
+        run: sh scripts/cs336_a1/fetch_a1.sh
       - uses: astral-sh/setup-uv@v6
       - run: uv sync --locked
       - run: >-
