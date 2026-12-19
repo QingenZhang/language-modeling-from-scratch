@@ -13,7 +13,8 @@ summary of each, and which plan section it serves.
 | [Assignments](assignments.md) | A1–A5: repos, handouts, and A1/A2 problems mapped to plan sections |
 
 Everything here is a link or our own summary. The one piece of course code is
-Assignment 1, included as a pinned git submodule (MIT) so its tests can check our
+Assignment 1, included as a pinned git submodule (MIT, Troy's private copy of Stanford's
+repo, with a public fallback) so its tests can check our
 modules; see [using the assignments](#using-the-assignments-here) and [licensing](#licensing).
 
 ## Where things are
@@ -80,6 +81,11 @@ precise specification for most of weeks 0–2. Use it two ways:
   test for a component.
 - **As an external check.** A1's repo is a git submodule at
   [`third_party/cs336-assignment1-basics`](../../third_party/), pinned to a fixed commit.
+  The submodule points at
+  [QingenZhang/cs336-assignment1-basics](https://github.com/QingenZhang/cs336-assignment1-basics),
+  a private copy of
+  [stanford-cs336/assignment1-basics](https://github.com/stanford-cs336/assignment1-basics)
+  (its `upstream` remote).
   Its test suite calls student code through `tests/adapters.py`;
   [`scripts/cs336_a1/adapters.py`](../../scripts/cs336_a1/adapters.py) is our version,
   which points those calls at `lm_scratch`. Tests whose adapter is not connected yet
@@ -87,15 +93,31 @@ precise specification for most of weeks 0–2. Use it two ways:
   it as the `cs336-a1` job.
 
 ```sh
-git submodule update --init third_party/cs336-assignment1-basics
+sh scripts/cs336_a1/fetch_a1.sh
 uv run --locked --with einops --with jaxtyping --with psutil --with tiktoken \
     python scripts/cs336_a1/run_tests.py -k rmsnorm     # any pytest arguments
 ```
 
 When a component lands, override its adapter in `scripts/cs336_a1/adapters.py` (the
-file's docstring has an example) and its A1 tests start running. The submodule is
-never edited; to move to a newer A1, run
-`git -C third_party/cs336-assignment1-basics pull` and commit the new pointer.
+file's docstring has an example) and its A1 tests start running. To move to a newer A1, first bring the private copy up to date with Stanford's
+(`git fetch upstream && git merge upstream/main` there, then push), then run
+`git -C third_party/cs336-assignment1-basics pull` here and commit the new pointer.
+
+**Without access to the private copy.** `fetch_a1.sh` tries the private repository
+first and, if it can't read it, clones Stanford's public one instead: at the pinned
+commit when Stanford has it, otherwise at Stanford's `main`. A plain
+`git clone --recurse-submodules` fails on the submodule for anyone but Troy, so use
+the script.
+
+**CI setup.** The `cs336-a1` job reads the private copy with a repository secret named
+`CS336_A1_TOKEN`. To create it: on GitHub, Settings → Developer settings → Personal
+access tokens → Fine-grained tokens → Generate new token; Repository access: Only
+select repositories → `cs336-assignment1-basics`; Permissions: Contents → Read-only.
+Then in this repository, Settings → Secrets and variables → Actions → New repository
+secret, name `CS336_A1_TOKEN`, value the token. Fine-grained tokens expire; renew the
+secret when it does. Without the secret (or on pull requests from forks, which never
+get secrets) the job falls back to Stanford's repository and leaves a warning in the
+run summary. With a secret that doesn't work, the job fails.
 The tokenizer tests download the GPT-2 vocabulary through `tiktoken` on first use.
 
 ## Licensing

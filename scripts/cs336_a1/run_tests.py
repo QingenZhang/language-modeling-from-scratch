@@ -1,13 +1,14 @@
 """Run the CS336 Assignment 1 test suite against this repository's modules.
 
 The suite lives in the ``third_party/cs336-assignment1-basics`` submodule (MIT
-licensed, Stanford). It is never edited: each run copies its ``tests/`` folder into a
-temporary directory, swaps in ``scripts/cs336_a1/adapters.py`` and runs pytest there.
-Tests whose adapter is not connected yet are skipped.
+licensed, Stanford; a private copy, see ``fetch_a1.sh``). It is never edited: each
+run copies its ``tests/`` folder into a temporary directory, swaps in
+``scripts/cs336_a1/adapters.py`` and runs pytest there. Tests whose adapter is not
+connected yet are skipped.
 
 Usage, from the repository root::
 
-    git submodule update --init third_party/cs336-assignment1-basics
+    sh scripts/cs336_a1/fetch_a1.sh
     uv run --locked --with einops --with jaxtyping --with psutil --with tiktoken \
         python scripts/cs336_a1/run_tests.py [pytest args, e.g. -k rmsnorm]
 """
@@ -27,8 +28,7 @@ A1_TESTS = ROOT / "third_party" / "cs336-assignment1-basics" / "tests"
 def main(pytest_args: list[str]) -> int:
     if not (A1_TESTS / "adapters.py").is_file():
         print(
-            "The A1 submodule is not checked out. Run:\n"
-            "  git submodule update --init third_party/cs336-assignment1-basics",
+            "The A1 submodule is not checked out. Run:\n  sh scripts/cs336_a1/fetch_a1.sh",
             file=sys.stderr,
         )
         return 2

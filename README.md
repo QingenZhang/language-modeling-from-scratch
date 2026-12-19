@@ -35,7 +35,9 @@ uv run --locked ruff check . && uv run --locked ruff format --check .
 
 CS336 Assignment 1's own test suite also runs against this code; see
 [CS336 course map · using the assignments](docs/cs336/README.md#using-the-assignments-here).
-Clone with `--recurse-submodules`, or run `git submodule update --init`, to fetch it.
+It is a git submodule pointing at a private copy of Stanford's A1 repo; run
+`sh scripts/cs336_a1/fetch_a1.sh` to fetch it, which falls back to Stanford's public
+repository if you can't read the private one.
 
 ## How this repository is organized
 
