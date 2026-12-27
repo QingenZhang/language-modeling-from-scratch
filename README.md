@@ -14,8 +14,10 @@ architectural choice.
 | [CS336 course map](docs/cs336/README.md) | Every CS336 lecture, video and assignment problem, mapped to plan sections |
 | [Experiments](experiments/README.md) | Protocol and index of results |
 
-**Status:** M0 Foundation is done (layout, CI and a [byte bigram baseline](docs/notes/bigram.md)).
-Next: step 1 of the [build order](docs/build-plan.md#build-order), the BPE tokenizer.
+**Status:** CS336 Assignment 1 is done: BPE tokenizer, a LLaMA-style 22.7M-parameter decoder trained
+on TinyStories to validation loss 1.335, and the handout's sweeps, ablations and OpenWebText runs
+([results](experiments/README.md#cs336-assignment-1-experiments)). Next: this plan's add-ons (E1–E4,
+GQA, KV cache), then Assignment 2.
 
 The CS336 assignments set the build order and their test suites are the spec. This
 repository adds its own tests, notes, experiments E1–E8 and the final report on top.
@@ -77,26 +79,31 @@ Claims go in notes, evidence goes in experiments, and each claim links its evide
 ⬜ planned · 🟨 in progress · ✅ done. Note = `docs/notes/<slug>.md`; code is under
 `src/lm_scratch/`, tests under `tests/` with the same subfolder.
 
+Components built for CS336 Assignment 1 link to that code, which lives in a separate, private
+repository for now; ✅ means the A1 tests pass. 🟨 means the A1 part is done but this plan's add-on
+(an experiment E1–E8 or an extra variant) is not. Results of the A1 training runs are in the
+[experiment index](experiments/README.md#cs336-assignment-1-experiments).
+
 | # | Component | Plans | Note | Code | Exp. | Status |
 | --- | --- | --- | --- | --- | --- | --- |
-| 0.1 | Byte-pair encoding | [study](docs/study-plan.md#01-byte-pair-encoding) · [build](docs/build-plan.md#01-byte-pair-encoding) | `bpe` | `tokenizer/bpe.py` |  | ⬜ |
-| 0.2 | Embeddings and weight tying | [study](docs/study-plan.md#02-embeddings-and-weight-tying) · [build](docs/build-plan.md#02-embeddings-and-weight-tying) | `embedding` | `model/layers.py` |  | ⬜ |
-| 0.3 | Positional encoding | [study](docs/study-plan.md#03-positional-encoding) · [build](docs/build-plan.md#03-positional-encoding) | `positional` | `model/positional.py` |  | ⬜ |
-| 0.4 | Scaled dot-product attention | [study](docs/study-plan.md#04-scaled-dot-product-attention) · [build](docs/build-plan.md#04-scaled-dot-product-attention) | `attention` | `model/attention.py` | E1 | ⬜ |
-| 0.5 | Multi-head attention | [study](docs/study-plan.md#05-multi-head-attention) · [build](docs/build-plan.md#05-multi-head-attention) | `multi-head-attention` | `model/attention.py` |  | ⬜ |
-| 0.6 | Causal masking | [study](docs/study-plan.md#06-causal-masking) · [build](docs/build-plan.md#06-causal-masking) | `causal-mask` | `model/attention.py` |  | ⬜ |
-| 1.1 | Residual connections and pre-norm | [study](docs/study-plan.md#11-residual-connections-and-pre-norm) · [build](docs/build-plan.md#11-residual-connections-and-pre-norm) | `pre-norm` | `model/transformer.py` |  | ⬜ |
-| 1.2 | RMSNorm | [study](docs/study-plan.md#12-rmsnorm) · [build](docs/build-plan.md#12-rmsnorm) | `rmsnorm` | `model/norm.py` | E2 | ⬜ |
-| 1.3 | Rotary positional embeddings | [study](docs/study-plan.md#13-rotary-positional-embeddings) · [build](docs/build-plan.md#13-rotary-positional-embeddings) | `rope` | `model/rope.py` |  | ⬜ |
-| 1.4 | SwiGLU | [study](docs/study-plan.md#14-swiglu) · [build](docs/build-plan.md#14-swiglu) | `swiglu` | `model/ffn.py` |  | ⬜ |
+| 0.1 | Byte-pair encoding | [study](docs/study-plan.md#01-byte-pair-encoding) · [build](docs/build-plan.md#01-byte-pair-encoding) | [`bpe`](docs/notes/bpe.md) | [A1 `bpe.py`](https://github.com/QingenZhang/cs336-assignment1-basics/blob/b97bf017df8f7e10a5a1b0d940794b3fb2ae1cda/cs336_basics/bpe.py) |  | ✅ |
+| 0.2 | Embeddings and weight tying | [study](docs/study-plan.md#02-embeddings-and-weight-tying) · [build](docs/build-plan.md#02-embeddings-and-weight-tying) | [`embedding`](docs/notes/embedding.md) | [A1 `Embedding`](https://github.com/QingenZhang/cs336-assignment1-basics/blob/b97bf017df8f7e10a5a1b0d940794b3fb2ae1cda/cs336_basics/model.py#L28) | [tying](experiments/a1-weight-tying/README.md) | ✅ |
+| 0.3 | Positional encoding | [study](docs/study-plan.md#03-positional-encoding) · [build](docs/build-plan.md#03-positional-encoding) | [`positional`](docs/notes/positional.md) | RoPE only (see 1.3) | [NoPE](experiments/a1-ablations/README.md) | 🟨 |
+| 0.4 | Scaled dot-product attention | [study](docs/study-plan.md#04-scaled-dot-product-attention) · [build](docs/build-plan.md#04-scaled-dot-product-attention) | `attention` | [A1 `scaled_dot_product_attention`](https://github.com/QingenZhang/cs336-assignment1-basics/blob/b97bf017df8f7e10a5a1b0d940794b3fb2ae1cda/cs336_basics/model.py#L125) | E1 | 🟨 |
+| 0.5 | Multi-head attention | [study](docs/study-plan.md#05-multi-head-attention) · [build](docs/build-plan.md#05-multi-head-attention) | `multi-head-attention` | [A1 `MultiHeadSelfAttention`](https://github.com/QingenZhang/cs336-assignment1-basics/blob/b97bf017df8f7e10a5a1b0d940794b3fb2ae1cda/cs336_basics/model.py#L142) |  | ✅ |
+| 0.6 | Causal masking | [study](docs/study-plan.md#06-causal-masking) · [build](docs/build-plan.md#06-causal-masking) | `causal-mask` | [A1 `MultiHeadSelfAttention`](https://github.com/QingenZhang/cs336-assignment1-basics/blob/b97bf017df8f7e10a5a1b0d940794b3fb2ae1cda/cs336_basics/model.py#L142) |  | ✅ |
+| 1.1 | Residual connections and pre-norm | [study](docs/study-plan.md#11-residual-connections-and-pre-norm) · [build](docs/build-plan.md#11-residual-connections-and-pre-norm) | [`pre-norm`](docs/notes/pre-norm.md) | [A1 `TransformerBlock`](https://github.com/QingenZhang/cs336-assignment1-basics/blob/b97bf017df8f7e10a5a1b0d940794b3fb2ae1cda/cs336_basics/model.py#L206) | [post-norm](experiments/a1-ablations/README.md) | ✅ |
+| 1.2 | RMSNorm | [study](docs/study-plan.md#12-rmsnorm) · [build](docs/build-plan.md#12-rmsnorm) | [`rmsnorm`](docs/notes/rmsnorm.md) | [A1 `RMSNorm`](https://github.com/QingenZhang/cs336-assignment1-basics/blob/b97bf017df8f7e10a5a1b0d940794b3fb2ae1cda/cs336_basics/model.py#L46) | E2 · [no norm](experiments/a1-ablations/README.md) | 🟨 |
+| 1.3 | Rotary positional embeddings | [study](docs/study-plan.md#13-rotary-positional-embeddings) · [build](docs/build-plan.md#13-rotary-positional-embeddings) | [`rope`](docs/notes/rope.md) | [A1 `RotaryPositionalEmbedding`](https://github.com/QingenZhang/cs336-assignment1-basics/blob/b97bf017df8f7e10a5a1b0d940794b3fb2ae1cda/cs336_basics/model.py#L93) | [NoPE](experiments/a1-ablations/README.md) | ✅ |
+| 1.4 | SwiGLU | [study](docs/study-plan.md#14-swiglu) · [build](docs/build-plan.md#14-swiglu) | [`swiglu`](docs/notes/swiglu.md) | [A1 `SwiGLU`](https://github.com/QingenZhang/cs336-assignment1-basics/blob/b97bf017df8f7e10a5a1b0d940794b3fb2ae1cda/cs336_basics/model.py#L72) | [SiLU](experiments/a1-ablations/README.md) | ✅ |
 | 1.5 | Grouped-query attention | [study](docs/study-plan.md#15-grouped-query-attention) · [build](docs/build-plan.md#15-grouped-query-attention) | `gqa` | `model/attention.py` |  | ⬜ |
 | 1.6 | KV caching | [study](docs/study-plan.md#16-kv-caching) · [build](docs/build-plan.md#16-kv-caching) | `kv-cache` | `model/kv_cache.py` | E5 | ⬜ |
-| 1.7 | Decoder-only transformer | [study](docs/study-plan.md#17-decoder-only-transformer) · [build](docs/build-plan.md#17-decoder-only-transformer) | `transformer` | `model/transformer.py` |  | ⬜ |
-| 2.1 | Training loop and data pipeline | [study](docs/study-plan.md#21-training-loop-and-data-pipeline) · [build](docs/build-plan.md#21-training-loop-and-data-pipeline) | `training-loop` | `training/train.py` |  | ⬜ |
-| 2.2 | Learning-rate schedules and warmup | [study](docs/study-plan.md#22-learning-rate-schedules-and-warmup) · [build](docs/build-plan.md#22-learning-rate-schedules-and-warmup) | `lr-schedule` | `training/schedule.py` | E3 | ⬜ |
-| 2.3 | Batch size and gradient accumulation | [study](docs/study-plan.md#23-batch-size-and-gradient-accumulation) · [build](docs/build-plan.md#23-batch-size-and-gradient-accumulation) | `grad-accum` | `training/train.py` |  | ⬜ |
-| 2.4 | Mixed precision | [study](docs/study-plan.md#24-mixed-precision) · [build](docs/build-plan.md#24-mixed-precision) | `mixed-precision` | `training/train.py` |  | ⬜ |
-| 2.5 | Gradient clipping and instability | [study](docs/study-plan.md#25-gradient-clipping-and-instability) · [build](docs/build-plan.md#25-gradient-clipping-and-instability) | `grad-clip` | `training/optim.py` |  | ⬜ |
+| 1.7 | Decoder-only transformer | [study](docs/study-plan.md#17-decoder-only-transformer) · [build](docs/build-plan.md#17-decoder-only-transformer) | [`transformer`](docs/notes/transformer.md) | [A1 `TransformerLM`](https://github.com/QingenZhang/cs336-assignment1-basics/blob/b97bf017df8f7e10a5a1b0d940794b3fb2ae1cda/cs336_basics/model.py#L250) | [OWT](experiments/a1-owt/README.md) | ✅ |
+| 2.1 | Training loop and data pipeline | [study](docs/study-plan.md#21-training-loop-and-data-pipeline) · [build](docs/build-plan.md#21-training-loop-and-data-pipeline) | `training-loop` | [A1 `train.py`](https://github.com/QingenZhang/cs336-assignment1-basics/blob/b97bf017df8f7e10a5a1b0d940794b3fb2ae1cda/cs336_basics/train.py) |  | ✅ |
+| 2.2 | Learning-rate schedules and warmup | [study](docs/study-plan.md#22-learning-rate-schedules-and-warmup) · [build](docs/build-plan.md#22-learning-rate-schedules-and-warmup) | [`lr-schedule`](docs/notes/lr-schedule.md) | [A1 `get_lr_cosine_schedule`](https://github.com/QingenZhang/cs336-assignment1-basics/blob/b97bf017df8f7e10a5a1b0d940794b3fb2ae1cda/cs336_basics/training.py#L97) | E3 · [LR sweep](experiments/a1-lr-sweep/README.md) | 🟨 |
+| 2.3 | Batch size and gradient accumulation | [study](docs/study-plan.md#23-batch-size-and-gradient-accumulation) · [build](docs/build-plan.md#23-batch-size-and-gradient-accumulation) | [`grad-accum`](docs/notes/grad-accum.md) | [A1 `train.py`](https://github.com/QingenZhang/cs336-assignment1-basics/blob/b97bf017df8f7e10a5a1b0d940794b3fb2ae1cda/cs336_basics/train.py) | [batch](experiments/a1-batch-size/README.md) | 🟨 |
+| 2.4 | Mixed precision | [study](docs/study-plan.md#24-mixed-precision) · [build](docs/build-plan.md#24-mixed-precision) | [`mixed-precision`](docs/notes/mixed-precision.md) | [A1 `train.py --bf16`](https://github.com/QingenZhang/cs336-assignment1-basics/blob/b97bf017df8f7e10a5a1b0d940794b3fb2ae1cda/cs336_basics/train.py) | [bf16 edge](experiments/a1-lr-sweep/README.md) | 🟨 |
+| 2.5 | Gradient clipping and instability | [study](docs/study-plan.md#25-gradient-clipping-and-instability) · [build](docs/build-plan.md#25-gradient-clipping-and-instability) | `grad-clip` | [A1 `clip_gradients`](https://github.com/QingenZhang/cs336-assignment1-basics/blob/b97bf017df8f7e10a5a1b0d940794b3fb2ae1cda/cs336_basics/training.py#L113) | [LR edge](experiments/a1-lr-sweep/README.md) | ✅ |
 | 2.6 | Data quality | [study](docs/study-plan.md#26-data-quality) · [build](docs/build-plan.md#26-data-quality) | `data-quality` | `training/data.py` | E8 | ⬜ |
 | 2.7 | Model size versus training tokens | [study](docs/study-plan.md#27-model-size-versus-training-tokens) · [build](docs/build-plan.md#27-model-size-versus-training-tokens) | `scaling` | `systems/accounting.py` | E4 | ⬜ |
 | 3.1 | GPU memory hierarchy and arithmetic intensity | [study](docs/study-plan.md#31-gpu-memory-hierarchy-and-arithmetic-intensity) · [build](docs/build-plan.md#31-gpu-memory-hierarchy-and-arithmetic-intensity) | `arithmetic-intensity` | `—` |  | ⬜ |
@@ -112,9 +119,9 @@ Claims go in notes, evidence goes in experiments, and each claim links its evide
 | Milestone | Due | Status |
 | --- | --- | --- |
 | M0 Foundation: layout, CI, bigram baseline | done | ✅ |
-| [M1 Representation](docs/build-plan.md#m1-representation-end-of-week-0): BPE, attention, E1 | end of week 0 | ⬜ |
-| [M2 Architecture](docs/build-plan.md#m2-architecture-end-of-week-1): `TransformerLM`, parameter count, KV cache | end of week 1 | ⬜ |
-| [M3 Trained model](docs/build-plan.md#m3-trained-model-end-of-week-2): 10–30M model, ablations E2–E4 | end of week 2 | ⬜ |
+| [M1 Representation](docs/build-plan.md#m1-representation-end-of-week-0): BPE, attention, E1 | end of week 0 | 🟨 E1 open |
+| [M2 Architecture](docs/build-plan.md#m2-architecture-end-of-week-1): `TransformerLM`, parameter count, KV cache | end of week 1 | 🟨 KV cache open |
+| [M3 Trained model](docs/build-plan.md#m3-trained-model-end-of-week-2): 10–30M model, ablations E2–E4 | end of week 2 | 🟨 model trained; E2–E4 open |
 | [M4 Systems](docs/build-plan.md#m4-systems-end-of-week-3): profiler, memory budget, DDP, inference E5–E7 | end of week 3 | ⬜ |
 | [M5 Graduation](docs/build-plan.md#m5-graduation): `docs/report.md` | end of month | ⬜ |
 
@@ -127,3 +134,7 @@ push and pull request.
 
 This is an independent study project. If you take CS336 for credit, follow the course
 rules on AI assistance and submissions.
+
+## License
+
+[MIT](LICENSE). The CS336 Assignment 1 submodule under `third_party/` keeps its own MIT license.

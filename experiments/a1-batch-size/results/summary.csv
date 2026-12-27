@@ -1,0 +1,9 @@
+run,data,lr_max,batch_size,steps,tokens_M,norm,rope,ffn,tie_weights,precision,final_step,final_valid_loss,wall_min
+bs1_short_bf16,ts,0.000265,1,20000,5.1,pre,True,swiglu,False,bf16+compile,20000,2.596,5.7
+bs8_q_bf16,ts,0.00075,8,40000,81.9,pre,True,swiglu,False,bf16+compile,40000,1.597,14.1
+bs32_q_bf16,ts,0.0015,32,10000,81.9,pre,True,swiglu,False,bf16+compile,10000,1.542,8.4
+bs64_q_bf16,ts,0.00212,64,5000,81.9,pre,True,swiglu,False,bf16+compile,5000,1.515,7.6
+wu200_q_bf16,ts,0.003,128,2500,81.9,pre,True,swiglu,False,bf16+compile,2500,1.508,6.3
+bs256_q_bf16,ts,0.00424,256,1250,81.9,pre,True,swiglu,False,bf16+compile,1250,1.518,6.4
+bs384_q_bf16,ts,0.0052,384,833,81.9,pre,True,swiglu,False,bf16+compile,,,0.2
+bs512_q_bf16,ts,0.006,512,625,81.9,pre,True,swiglu,False,bf16+compile,,,0.6
