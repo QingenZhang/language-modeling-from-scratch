@@ -134,3 +134,7 @@ push and pull request.
 
 This is an independent study project. If you take CS336 for credit, follow the course
 rules on AI assistance and submissions.
+
+## License
+
+[MIT](LICENSE). The CS336 Assignment 1 submodule under `third_party/` keeps its own MIT license.
