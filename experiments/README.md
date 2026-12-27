@@ -39,3 +39,18 @@ to check the conclusion. Start from [`_template/`](_template/README.md).
 | E6 | Predicted versus measured training memory | planned |
 | E7 | Two-process data parallelism | planned |
 | E8 | Data quality (optional) | planned |
+
+### CS336 Assignment 1 experiments
+
+The A1 handout's own training experiments (§7), run on one RTX 3090 with the A1 code. They are not
+E1–E8: they share some components but vary different factors. Each has one seed per arm, so small
+gaps are not separated from seed noise. These runs used A1's command-line flags, not TOML configs;
+each README gives the command.
+
+| Folder | Question | Headline |
+| --- | --- | --- |
+| [a1-lr-sweep](a1-lr-sweep/README.md) | Best peak LR and the edge of stability | best 3e-3 (flat to 5e-3), edge ~3e-2; full run valid 1.335 |
+| [a1-batch-size](a1-batch-size/README.md) | Batch size at a fixed token budget | B=128 best and GPU-saturating; B≥384 doesn't fit in 24 GB |
+| [a1-ablations](a1-ablations/README.md) | No norm, post-norm, NoPE, SiLU vs SwiGLU | removing the norm diverges at lr 3e-3; NoPE +0.07, post-norm +0.02, SiLU +0.01 |
+| [a1-owt](a1-owt/README.md) | TinyStories recipe on OpenWebText | valid 3.946; 1.26 vs 0.47 bits/byte |
+| [a1-weight-tying](a1-weight-tying/README.md) | Tied embedding and LM head on OWT | 3.871 vs 3.946 with 36% fewer params; best LR unchanged |

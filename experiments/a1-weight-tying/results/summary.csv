@@ -1,0 +1,7 @@
+run,data,lr_max,batch_size,steps,tokens_M,norm,rope,ffn,tie_weights,precision,final_step,final_valid_loss,wall_min
+owt_base_bf16,owt,0.003,128,10000,327.7,pre,True,swiglu,False,bf16+compile,10000,3.946,45.9
+owt_tied_bf16,owt,0.003,128,10000,327.7,pre,True,swiglu,True,bf16+compile,10000,3.871,44.7
+owt_tied_lr1e-3_q_bf16,owt,0.001,128,2500,81.9,pre,True,swiglu,True,bf16+compile,2500,4.291,11.2
+owt_tied_lr2e-3_q_bf16,owt,0.002,128,2500,81.9,pre,True,swiglu,True,bf16+compile,2500,4.189,11.6
+owt_tied_lr3e-3_q_bf16,owt,0.003,128,2500,81.9,pre,True,swiglu,True,bf16+compile,2500,4.191,11.3
+owt_tied_lr5e-3_q_bf16,owt,0.005,128,2500,81.9,pre,True,swiglu,True,bf16+compile,2500,4.248,11.3

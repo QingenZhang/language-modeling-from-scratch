@@ -1,0 +1,13 @@
+run,data,lr_max,batch_size,steps,tokens_M,norm,rope,ffn,tie_weights,precision,final_step,final_valid_loss,wall_min
+lr3e-4_q,ts,0.0003,128,2500,81.9,pre,True,swiglu,False,tf32,2500,1.882,15.9
+lr1e-3_q,ts,0.001,128,2500,81.9,pre,True,swiglu,False,tf32,2500,1.596,16.8
+lr3e-3_q,ts,0.003,128,2500,81.9,pre,True,swiglu,False,tf32,2500,1.507,17.0
+lr1e-2_q,ts,0.01,128,2500,81.9,pre,True,swiglu,False,tf32,2500,1.578,16.9
+lr3e-2_q,ts,0.03,128,2500,81.9,pre,True,swiglu,False,tf32,2500,1.896,16.7
+lr1e-1_q,ts,0.1,128,2500,81.9,pre,True,swiglu,False,tf32,2500,2.862,16.0
+lr3e-1_q,ts,0.3,128,2500,81.9,pre,True,swiglu,False,tf32,2500,3.611,16.9
+lr3e-2_q_bf16,ts,0.03,128,2500,81.9,pre,True,swiglu,False,bf16+compile,2500,2.166,6.2
+wu200_q_bf16,ts,0.003,128,2500,81.9,pre,True,swiglu,False,bf16+compile,2500,1.508,6.3
+wu1000_q_bf16,ts,0.003,128,2500,81.9,pre,True,swiglu,False,bf16+compile,2500,1.515,6.3
+lr3e-3_full_bf16,ts,0.003,128,10000,327.7,pre,True,swiglu,False,bf16+compile,10000,1.335,24.8
+lr5e-3_full_bf16,ts,0.005,128,10000,327.7,pre,True,swiglu,False,bf16+compile,10000,1.333,25.5
